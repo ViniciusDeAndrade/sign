@@ -12,6 +12,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestControllerAdvice
+import java.util.Locale
 
 @RestControllerAdvice
 class ControllerAdvice(
@@ -21,12 +22,16 @@ class ControllerAdvice(
     private val logger = LoggerFactory.getLogger(ControllerAdvice::class.java)
 
     @ExceptionHandler(ApplicationException::class)
-    fun handle(ex: ApplicationException) =
-            ResponseEntity.badRequest().body(
-                    ErroDTO(ex.message ?: "server.error")
-            ).also {
-                logger.error("something went wrong", it)
-            }
+    fun handle(ex: ApplicationException, locale: Locale) : ResponseEntity<ErroDTO> {
+        val key = ex.message ?: "server.error";
+        return ResponseEntity.badRequest().body(
+            ErroDTO(messageSource.getMessage(key, null, key, locale))
+        ).also {
+            logger.error("something went wrong", it)
+        }
+
+    }
+
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(MethodArgumentNotValidException::class)
