@@ -35,9 +35,9 @@ class AuthTokenFilter(
 
     private fun authClient(token: String) {
         val id = tokenService.getUserId(token)
-        val user = clientRepository.findById(id).get()
-        SecurityContextHolder.getContext().authentication = UsernamePasswordAuthenticationToken(
-                user,  null,  user.authorities
-        )
+        clientRepository.findById(id).ifPresent { user ->
+            SecurityContextHolder.getContext().authentication =
+                UsernamePasswordAuthenticationToken(user, null, user.authorities)
+        }
     }
 }

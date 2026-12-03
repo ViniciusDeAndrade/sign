@@ -35,7 +35,7 @@ class AuthController (
              ResponseEntity.badRequest()
         }
 
-    @PostMapping("/newUser")
+    @PostMapping("/new-user")
     fun createNewUser(@RequestBody @Valid form: LoginForm) = try {
         this.clientService.saveUser(form)
         this.auth(form)
