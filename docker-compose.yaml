@@ -7,8 +7,6 @@ services:
       MYSQL_DATABASE: syfly
       MYSQL_HOST: mysql
       MAIL_HOST: mailpit
-      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
-      JWT_EXPIRATION: ${JWT_EXPIRATION:-86400000}
     ports:
       - "127.0.0.1:3306:3306"
     volumes:
