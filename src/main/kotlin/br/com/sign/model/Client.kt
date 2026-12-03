@@ -25,10 +25,9 @@ data class Client(
     @Column(name = "reset_token")
     var resetToken: String = "",
 
-
     @OneToOne(cascade = [CascadeType.ALL], fetch = FetchType.EAGER)
-    @JoinColumn(name = "clients")
-    private val address: Address? = null,
+    @JoinColumn(name = "id_endereco")
+    val address: Address? = null,
 
     @ManyToMany(fetch = FetchType.EAGER)
     @Column(name = "perfis")

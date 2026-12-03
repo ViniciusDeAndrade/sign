@@ -16,17 +16,13 @@ data class ClientForm(
     val email: String,
     val addressForm: AddressForm
 )
-fun ClientForm.toModel(id: Long, password: String) = Client (
-    id = id,
-    name = name,
-    email = email,
-    password = password,
-        address = Address(
-            street = addressForm.street,
-            city = addressForm.city,
-            neighborhood = addressForm.neighborhood,
-            number = addressForm.number,
-            state = addressForm.state
-        )
+
+fun ClientForm.toModel(id: Long, email: String, password: String) = Client(
+    id = id, name = name, email = email, password = password,
+    address = Address(
+        street = addressForm.street, city = addressForm.city,
+        neighborhood = addressForm.neighborhood, number = addressForm.number,
+        state = addressForm.state
+    )
 )
 

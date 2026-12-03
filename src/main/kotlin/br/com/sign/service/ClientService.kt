@@ -5,6 +5,7 @@ import br.com.sign.exceptions.ApplicationException
 import br.com.sign.form.ClientForm
 import br.com.sign.form.LoginForm
 import br.com.sign.form.toModel
+import br.com.sign.model.Address
 import br.com.sign.model.Client
 import br.com.sign.model.toDTO
 import br.com.sign.repository.ClientRepository
@@ -25,7 +26,7 @@ class ClientService(
 
         val user = persistedUser.get()
         return this.clienteRepository.save(
-            form.toModel(user.id, user.password)
+            form.toModel(id = user.id, email = user.email ,password = user.password)
         ).toDTO()
     }
 
@@ -50,6 +51,23 @@ class ClientService(
 
         return this.clienteRepository.save(client).toDTO()
 
+    }
+
+    @Transactional
+    fun updateProfile(id: Long, form: ClientForm): ClientDTO {
+        val user = clienteRepository.findById(id)
+            .orElseThrow { ApplicationException("user.not.found") }
+
+        val persistedAddress = form.addressForm
+        val newAddress = user.address?.copy(
+            street = persistedAddress.street, number = persistedAddress.number,
+            neighborhood = persistedAddress.neighborhood, city = persistedAddress.city, state = persistedAddress.state
+        ) ?: Address(
+            street = persistedAddress.street, number = persistedAddress.number,
+            neighborhood = persistedAddress.neighborhood, city = persistedAddress.city, state = persistedAddress.state
+        )
+
+        return clienteRepository.save(user.copy(name = form.name, address = newAddress)).toDTO()
     }
 
     fun getClientByEmail(email: String) = this.clienteRepository.findByEmail(email = email)

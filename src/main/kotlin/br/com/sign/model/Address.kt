@@ -1,10 +1,9 @@
 package br.com.sign.model
 
 import javax.persistence.*
-
 @Entity
 @Table(name = "enderecos")
-data class Address (
+data class Address(
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_enredeco")
     val id: Long = 0,
@@ -22,13 +21,9 @@ data class Address (
     val city: String,
 
     @Column(name = "estado")
-    val state: String,
-
-    @OneToMany(mappedBy = "address")
-    val clients: List<Client>? = null
+    val state: String
 ) {
-    override fun toString(): String {
-        return "Address(street='$street', number='$number', neighborhood='$neighborhood', city='$city', state='$state')"
-    }
+    override fun toString(): String =
+        "Address(street='$street', number='$number', neighborhood='$neighborhood', city='$city', state='$state')"
 }
 
