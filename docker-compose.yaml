@@ -5,8 +5,6 @@ services:
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
       MYSQL_DATABASE: syfly
-      MYSQL_HOST: mysql
-      MAIL_HOST: mailpit
     ports:
       - "127.0.0.1:3306:3306"
     volumes:
