@@ -5,6 +5,8 @@ services:
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
       MYSQL_DATABASE: syfly
+      MYSQL_HOST: mysql
+      MAIL_HOST: mailpit
     ports:
       - "127.0.0.1:3306:3306"
     volumes:
@@ -29,8 +31,10 @@ services:
     environment:
       MYSQL_HOST: mysql
       MAIL_HOST: mailpit
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-86400000}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
 
 volumes:
   mysql-data:

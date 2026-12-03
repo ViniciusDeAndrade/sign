@@ -36,6 +36,12 @@ jobs:
           java-version: 11
           cache: gradle
 
+      - name: Generate throwaway JWT secret for tests
+        run: |
+          secret=$(openssl rand -base64 64 | tr -d '\n')
+          echo "::add-mask::$secret"
+          echo "JWT_SECRET=$secret" >> "$GITHUB_ENV"
+
       - name: Build and test
         run: ./gradlew clean build
         env:

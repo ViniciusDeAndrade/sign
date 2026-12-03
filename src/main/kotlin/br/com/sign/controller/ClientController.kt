@@ -1,6 +1,5 @@
 package br.com.sign.controller
 
-import br.com.sign.constants.CLIENT_BASE_PATH
 import br.com.sign.dto.ClientDTO
 import br.com.sign.form.ClientForm
 import br.com.sign.model.Client
@@ -11,7 +10,7 @@ import org.springframework.web.bind.annotation.*
 import javax.validation.Valid
 
 @RestController
-@RequestMapping(CLIENT_BASE_PATH)
+@RequestMapping("/client")
 class ClientController(val service: ClientService) {
 
     @PutMapping("/me")
